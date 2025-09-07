@@ -1,0 +1,18 @@
+<div class="orders-container">
+    <h2>My Orders</h2>
+
+    <ul *ngIf="orders.length > 0; else noOrders">
+        <li *ngFor="let order of orders" (click)="goToOrder(order)" class="order-item">
+            <span class="order-number">#{{ order.orderNumber }}</span>
+            <span class="order-status">
+                {{ stateLabels[getActiveStatus(order)] }}
+            </span>
+
+            <span class="order-date">{{ order.createdAt | date:'medium' }}</span>
+        </li>
+    </ul>
+
+    <ng-template #noOrders>
+        <p>You have no orders yet.</p>
+    </ng-template>
+</div>

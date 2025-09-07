@@ -1,0 +1,92 @@
+<div class="faq-dashboard">
+
+
+  <button class="add-faq-btn" (click)="openAddModal()">Add FAQ</button>
+
+
+  <div class="modal" *ngIf="showAddModal">
+    <div class="modal-content">
+      <h3>Add New FAQ</h3>
+
+      <label>Question</label>
+      <input type="text" [(ngModel)]="newQuestion">
+
+      <label>Answer</label>
+      <textarea [(ngModel)]="newAnswer"></textarea>
+
+      <label>Category</label>
+      <input type="text" [(ngModel)]="newCategory">
+
+      <label>Order</label>
+      <input type="number" [(ngModel)]="newOrder">
+
+      <label class="switch">
+
+        <input type="checkbox" [(ngModel)]="newIsActive">
+        <span class="slider"></span>
+      </label>
+
+
+      <div class="modal-actions">
+        <button (click)="saveNewFAQ()">Save</button>
+        <button (click)="closeAddModal()">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="tabs">
+    <button *ngFor="let cat of categories" [class.active]="activeTabs[cat]" (click)="toggleTab(cat)">
+      {{ cat }} ({{ faqsByCategory(cat).length }})
+      <span>{{ activeTabs[cat] ? '▲' : '▼' }}</span>
+    </button>
+  </div>
+
+  <div *ngFor="let cat of categories" class="category-section" [hidden]="!activeTabs[cat]">
+    <ul class="faq-list">
+      <li *ngFor="let faq of faqsByCategory(cat)">
+        <div class="faq-header">
+          <span class="question" (click)="toggleAnswer(faq)">{{ faq.question }}</span>
+          <div class="actions">
+            <button (click)="editFAQ(faq)">Edit</button>
+            <button (click)="deleteFAQ(faq)">Delete</button>
+            <button (click)="toggleActive(faq)">{{ faq.isActive ? 'Deactivate' : 'Activate' }}</button>
+          </div>
+        </div>
+        <div class="faq-answer" *ngIf="faq.showAnswer">
+          {{ faq.answer }}
+        </div>
+      </li>
+    </ul>
+  </div>
+
+  
+  <div class="modal" *ngIf="showModal">
+    <div class="modal-content">
+      <h3>Edit FAQ</h3>
+
+      <label>Question</label>
+      <input type="text" [(ngModel)]="editedQuestion">
+
+      <label>Answer</label>
+      <textarea [(ngModel)]="editedAnswer"></textarea>
+
+      <label>Category</label>
+      <input type="text" [(ngModel)]="editedCategory">
+
+      <label>Order</label>
+      <input type="number" [(ngModel)]="editedOrder">
+
+      <label class="switch">
+
+        <input type="checkbox" [(ngModel)]="editedIsActive">
+        <span class="slider"></span>
+      </label>
+
+      <div class="modal-actions">
+        <button (click)="saveEdit()">Save</button>
+        <button (click)="closeModal()">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+</div>

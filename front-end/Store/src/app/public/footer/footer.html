@@ -1,0 +1,78 @@
+<footer class="footer">
+    <div class="footer__top">
+
+        <div class="footer__brand">
+            <img *ngIf="settings?.logoUrl" [src]="getLogoUrl()" [alt]="settings?.siteName || 'Logo'"
+                class="footer__logo" />
+            <h3 class="footer__sitename">{{ settings?.siteName || 'Store' }}</h3>
+            <p class="footer__about">
+                {{ settings?.aboutUs || 'Discover quality products tailored for you.' }}
+            </p>
+
+            <ul class="footer__contact">
+                <li *ngIf="settings?.address"><i class='bx bx-map'></i> {{ settings?.address }}</li>
+                <li *ngIf="settings?.phone"><i class='bx bx-phone'></i> {{ settings?.phone }}</li>
+                <li *ngIf="email"><i class='bx bx-envelope'></i> {{ email }}</li>
+            </ul>
+
+            <div class="footer__social" *ngIf="settings?.socialLinks?.length">
+                <a *ngFor="let s of settings?.socialLinks" class="footer__social-link" [href]="s.url" target="_blank"
+                    rel="noopener">
+                    <i [ngClass]="getSocialIcon(s.name)"></i>
+                </a>
+
+            </div>
+        </div>
+
+
+        <div class="footer__col">
+            <h4>Shop</h4>
+            <ul>
+                <li><a routerLink="/products">All Products</a></li>
+                <li><a routerLink="/products" [queryParams]="{ sort: 'new' }">New Arrivals</a></li>
+                <li><a routerLink="/products" [queryParams]="{ sort: 'top' }">Best Sellers</a></li>
+                <li><a routerLink="/products" [queryParams]="{ sale: true }">On Sale</a></li>
+            </ul>
+        </div>
+
+
+        <div class="footer__col">
+            <h4>Help</h4>
+            <ul>
+                <li><a [routerLink]="['/FAQ']" [queryParams]="{ category: 'Shipping & Delivery' }">
+                        Shipping
+                    </a>
+                </li>
+                <li><a [routerLink]="['/FAQ']" [queryParams]="{ category: 'Returns & Refunds' }">
+                        Returns
+                    </a>
+                </li>
+                <li><a [routerLink]="['/FAQ']" [queryParams]="{ category: 'Orders' }">
+                        FAQ
+                    </a>
+                </li>
+                <li><a routerLink="/contact">Contact Us</a></li>
+            </ul>
+        </div>
+
+
+        <div class="footer__newsletter">
+            <h4>Stay in the loop</h4>
+            <p>Get updates on new drops & offers.</p>
+            <form (submit)="$event.preventDefault()" class="footer__form">
+                <input type="email" placeholder="Your email address" aria-label="Email address" />
+                <button type="submit">Subscribe</button>
+            </form>
+
+    
+        </div>
+    </div>
+
+    <div class="footer__bottom">
+        <p>© {{year}} {{ settings?.siteName || 'Store' }} — All rights reserved.</p>
+        <div class="footer__legal">
+            <a routerLink="/terms">Terms</a>
+            <a routerLink="/privacy">Privacy</a>
+        </div>
+    </div>
+</footer>

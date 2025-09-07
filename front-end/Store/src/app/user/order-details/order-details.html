@@ -1,0 +1,123 @@
+<main class="order-details" *ngIf="!loading && !error && order">
+
+  <header class="od-header">
+    <div>
+      <h1>Order #{{ order.orderNumber }}</h1>
+      <p class="muted">Placed: {{ order.createdAt | date:'medium' }}</p>
+    </div>
+    <div class="od-actions">
+      <div class="status-badge">
+        <span class="label">Status</span>
+        <strong class="value">{{ getActiveStatusLabel() }}</strong>
+      </div>
+
+      <button class="btn cancel" *ngIf="canCancel()" (click)="openCancelModal()">
+        Cancel Order
+      </button>
+    </div>
+  </header>
+
+  <section class="od-main">
+
+    <aside class="od-timeline card">
+      <h3>Status Timeline</h3>
+
+      <ul class="timeline">
+        <li *ngFor="let key of timelineStates; let i = index"
+            [ngClass]="timelineClass(key)">
+          <div class="marker">
+            <i class="dot"></i>
+            <span class="icon" aria-hidden="true">
+              {{ i + 1 }}
+            </span>
+          </div>
+
+          <div class="content">
+            <div class="row">
+              <div class="state">{{ stateLabels[key] }}</div>
+              <div class="date muted">
+                {{statusMap[key]?.occurredAt ? (statusMap[key]?.occurredAt | date: 'short'): '_'}}
+              </div>
+            </div>
+
+            <div class="reason" *ngIf="statusMap[key]?.reason">
+              Reason: {{ statusMap[key]?.reason }}
+            </div>
+
+          </div>
+        </li>
+      </ul>
+
+      <div class="active-details" *ngIf="activeStatus">
+        <h4>Current update</h4>
+        <p class="muted">{{ getActiveStatusLabel() }} • {{ activeStatus.occurredAt | date:'medium' }}</p>
+        <p *ngIf="activeStatus.reason"><strong>Note:</strong> {{ activeStatus.reason }}</p>
+      </div>
+    </aside>
+
+    
+    <section class="od-summary card">
+      <h3>Order Summary</h3>
+
+      <div class="items">
+        <div class="item" *ngFor="let item of order.products">
+          <img [src]="getImage(item.product.imgURL)" [alt]="item.product.title" />
+          <div class="meta">
+            <div class="title">{{ item.product.title }}</div>
+            <div class="qty-price">
+              <span class="qty">x{{ item.quantity }}</span>
+              <span class="price">{{ item.totalPrice | currency:'EGP':'symbol':'1.0-0' }}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="summary-footer">
+        <div class="line">
+          <span>Items</span>
+          <span>{{ order.totalQuantity }}</span>
+        </div>
+        <div class="line total">
+          <span>Total</span>
+          <span>{{ order.totalPrice | currency:'EGP':'symbol':'1.0-0' }}</span>
+        </div>
+
+        <div class="shipping">
+          <h4>Shipping to</h4>
+          <p>
+            {{ order.address.buildingNumber }}, {{ order.address.street }}, {{ order.address.city }}, {{ order.address.governorate }}
+          </p>
+
+          <h4>Contact</h4>
+          <p>{{ order.phone }}</p>
+        </div>
+      </div>
+    </section>
+
+  </section>
+</main>
+
+
+<div *ngIf="loading" class="center muted">Loading order details…</div>
+<div *ngIf="error" class="center error">{{ error }}</div>
+
+
+<div class="modal-backdrop" *ngIf="cancelModalOpen">
+  <div class="modal-card">
+    <h3>Cancel Order #{{ order.orderNumber }}</h3>
+    <p>Please provide a reason for cancelling this order. This is required.</p>
+    <textarea rows="4" [(ngModel)]="cancelReason" placeholder="Type reason here..."></textarea>
+    <div class="modal-actions">
+      <button class="btn confirm" (click)="confirmCancel()" [disabled]="cancelSubmitting">
+        {{ cancelSubmitting ? 'Cancelling...' : 'Confirm Cancel' }}
+      </button>
+      <button class="btn neutral" (click)="closeCancelModal()" [disabled]="cancelSubmitting">Close</button>
+    </div>
+  </div>
+</div>
+
+
+<div *ngIf="toastMessage" class="toast" [ngClass]="toastType">
+  <span class="t-icon">{{ toastType === 'success' ? '✔' : '!' }}</span>
+  <div class="t-text">{{ toastMessage }}</div>
+</div>

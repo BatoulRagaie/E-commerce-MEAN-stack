@@ -1,0 +1,89 @@
+<div class="settings-container" *ngIf="settings; else noSettings">
+    <h2>Website Settings</h2>
+
+    <div class="settings-info">
+        <img [src]="getImage(settings.logoUrl)" alt="Logo" class="logo" *ngIf="settings.logoUrl">
+        <img [src]="getImage(settings.coverUrl)" alt="Cover" class="cover" *ngIf="settings.coverUrl">
+
+        <p><strong>Site Name:</strong> {{ settings.siteName }}</p>
+        <p><strong>Email:</strong> {{ settings.companyEmail.email }}</p>
+        <p><strong>Phone:</strong> {{ settings.phone || '—' }}</p>
+        <p><strong>Address:</strong> {{ settings.address || '—' }}</p>
+        <p><strong>About Us:</strong> {{ settings.aboutUs || '—' }}</p>
+    </div>
+
+    <h3>Social Links</h3>
+    <ul>
+        <li *ngFor="let link of settings.socialLinks">
+            <a [href]="link.url" target="_blank">{{ link.name }}</a>
+            <button class="delete-btn" (click)="deleteSocialLink(link._id)">Delete</button>
+        </li>
+    </ul>
+
+    <button class="btn primary" (click)="openEditModal()">Edit Settings</button>
+</div>
+
+<ng-template #noSettings>
+    <p>No settings found. Please add website settings.</p>
+    <button class="btn primary" (click)="openAddModal()">Add Settings</button>
+</ng-template>
+
+<!-- Modal -->
+<div class="modal" *ngIf="showModal">
+    <div class="modal-content">
+        <h2>{{ settings ? 'Edit Website Settings' : 'Add Website Settings' }}</h2>
+
+        <form (ngSubmit)="saveSettings()">
+            <label>Site Name</label>
+            <input type="text" [(ngModel)]="newSettings.siteName" name="siteName" required />
+
+            <label>Email</label>
+            <input type="email" [(ngModel)]="newSettings.companyEmail.email" name="email" required />
+
+            <label>Password</label>
+            <input type="password" [(ngModel)]="newSettings.companyEmail.password" name="password" />
+
+            <label>Service</label>
+            <input type="text" [(ngModel)]="newSettings.companyEmail.service" name="service" required />
+
+            <label>Phone</label>
+            <input type="text" [(ngModel)]="newSettings.phone" name="phone" />
+
+            <label>Address</label>
+            <input type="text" [(ngModel)]="newSettings.address" name="address" />
+
+            <label>About Us</label>
+            <textarea [(ngModel)]="newSettings.aboutUs" name="aboutUs"></textarea>
+
+            <label>Social Links</label>
+            <div class="social-links">
+                <div *ngFor="let link of newSettings.socialLinks; let i = index" class="social-item">
+                    <input type="text" [(ngModel)]="link.name" name="socialName{{i}}" placeholder="Name" required />
+                    <input type="text" [(ngModel)]="link.url" name="socialUrl{{i}}" placeholder="URL" required />
+                    <button type="button" class="btn danger" (click)="removeSocialLink(i)">X</button>
+                </div>
+            </div>
+
+            
+            <div class="social-add">
+                <input type="text" [(ngModel)]="newSocialLink.name" name="newSocialName" placeholder="Name" />
+                <input type="text" [(ngModel)]="newSocialLink.url" name="newSocialUrl" placeholder="URL" />
+                <button type="button" class="btn success" (click)="addSocialLinkToForm()">Add</button>
+            </div>
+
+
+            <label>Logo</label>
+            <input type="file" (change)="onFileChange($event, 'logo')" />
+
+            <label>Cover</label>
+            <input type="file" (change)="onFileChange($event, 'cover')" />
+
+            <div class="modal-actions">
+                <button type="submit" class="btn success">{{ settings ? 'Update' : 'Add' }}</button>
+                <button type="button" class="btn danger" (click)="closeModal()">Cancel</button>
+            </div>
+        </form>
+
+        <div class="error" *ngIf="errorMessage">{{ errorMessage }}</div>
+    </div>
+</div>

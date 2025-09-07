@@ -1,0 +1,200 @@
+/* تأكد إن كل حاجة بتتحسب مع الـ padding والـ border */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+.checkout-page {
+  display: grid;
+  grid-template-columns: 2fr 1.2fr; /* الشمال عريض (user info) واليمين أرفع (summary) */
+  gap: 2rem;
+  max-width: 1200px;
+  margin: 2rem auto;
+  padding: 0 1rem;
+}
+
+.card {
+  background: #fff;
+  padding: 2rem;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+
+/* عناوين السكاشن */
+.user-info h2,
+.order-summary h2 {
+  margin-bottom: 1rem;
+  font-size: 1.5rem;
+  font-weight: 600;
+  border-bottom: 2px solid #eee;
+  padding-bottom: 0.5rem;
+  color: #222;
+}
+
+/* عناصر الأوردر */
+.order-item {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid #f1f1f1;
+}
+
+.order-item:last-child {
+  border-bottom: 0;
+}
+
+.order-item img {
+  width: 72px;
+  height: 72px;
+  object-fit: cover;
+  border-radius: 8px;
+  flex-shrink: 0;
+}
+
+.order-item .info h5 {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #333;
+}
+
+.order-item .info p {
+  margin: 0.2rem 0 0;
+  color: #666;
+  font-size: 0.92rem;
+}
+
+/* تثبيت الملخص على اليمين */
+.order-summary {
+  position: sticky;
+  top: 20px;
+  align-self: start;
+  height: fit-content;
+}
+
+/* الإجمالي */
+.summary-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 1rem;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #111;
+}
+
+/* فورم اليسار */
+.user-info .form-group {
+  margin-bottom: 1rem;
+}
+
+.user-info label {
+  display: block;
+  font-weight: 600;
+  margin: 0 0 0.35rem;
+}
+
+.user-info select,
+.user-info input,
+.user-info textarea {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  border-radius: 10px;
+  border: 1px solid #ddd;
+  font-size: 0.95rem;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  background: #fff;
+}
+
+.user-info select:focus,
+.user-info input:focus,
+.user-info textarea:focus {
+  outline: none;
+  border-color: #333;
+  box-shadow: 0 0 0 4px rgba(17,17,17,0.08);
+}
+
+/* زرار Place Order */
+.user-info button {
+  width: 100%;
+  padding: 1rem;
+  background: #111;
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.08s ease, background 0.2s ease;
+}
+
+.user-info button:hover {
+  background: #000;
+}
+
+.user-info button:active {
+  transform: translateY(1px);
+}
+
+.user-info button:disabled {
+  background: #aaa;
+  cursor: not-allowed;
+}
+
+/* Toast */
+/* Toast Base */
+.toast {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  color: #fff;
+  padding: 0.9rem 1.2rem;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+  animation: fadeInOut 3s forwards;
+  z-index: 9999;
+  font-weight: 500;
+}
+
+/* Success Toast */
+.toast.success {
+  background: #16a34a; /* أخضر */
+}
+.toast.success::before {
+  content: '✔';
+  font-weight: 900;
+}
+
+/* Error Toast */
+.toast.error {
+  background: #dc2626; /* أحمر */
+}
+.toast.error::before {
+  content: '✖';
+  font-weight: 900;
+}
+
+
+
+/* Responsive: موبايل */
+@media (max-width: 900px) {
+    .checkout-page {
+    grid-template-columns: 1fr;
+}
+.order-summary {
+    position: static;
+}
+}
+
+@keyframes fadeInOut {
+  0% { opacity: 0; transform: translateY(20px); }
+  10% { opacity: 1; transform: translateY(0); }
+  90% { opacity: 1; }
+  100% { opacity: 0; transform: translateY(20px); }
+}
+

@@ -1,0 +1,20 @@
+<div class="dashboard-sections">
+
+  <div class="section" *ngFor="let s of sections">
+    <div class="section-header" (click)="toggleSection(s.key)">
+      <h3>{{ s.label }}</h3>
+      <span class="count" (click)="$event.stopPropagation()">{{ getCount(s.key) }}</span>
+      <button class="go-page" (click)="goToPage(s.key); $event.stopPropagation()">Go</button>
+      <span class="arrow">{{ s.open ? '▲' : '▼' }}</span>
+    </div>
+
+    <div class="section-body" *ngIf="s.open">
+      <ul>
+        <li *ngFor="let item of getItems(s.key)" (click)="goToItemPage(item, s.key)">
+          {{ getItemLabel(item, s.key) }}
+        </li>
+      </ul>
+    </div>
+  </div>
+
+</div>

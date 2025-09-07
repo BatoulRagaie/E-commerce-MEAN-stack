@@ -1,0 +1,32 @@
+<form [formGroup]="loginForm" (ngSubmit)="onSubmit()" novalidate>
+  
+  <div>
+    <label>Email</label>
+    <input type="email" formControlName="email" [ngClass]="{'is-invalid': loginForm.get('email')?.invalid && loginForm.get('email')?.touched}">
+    <div class="error" *ngIf="loginForm.get('email')?.errors?.['required'] && loginForm.get('email')?.touched">
+      Email is required
+    </div>
+    <div class="error" *ngIf="loginForm.get('email')?.errors?.['email']">
+      Invalid email format
+    </div>
+  </div>
+
+
+  <div>
+    <label>Password</label>
+    <input type="password" formControlName="password" [ngClass]="{'is-invalid': loginForm.get('password')?.invalid && loginForm.get('password')?.touched}">
+    <div class="error" *ngIf="loginForm.get('password')?.errors?.['required'] && loginForm.get('password')?.touched">
+      Password is required
+    </div>
+  </div>
+  
+<div *ngIf="errorMessage" class="error">
+  {{ errorMessage }}
+</div>
+
+  <button type="submit">Login</button>
+
+  <div class="register-link">
+    Don't have an account? <a routerLink="/register">Register</a>
+  </div>
+</form>

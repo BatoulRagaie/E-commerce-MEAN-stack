@@ -1,0 +1,61 @@
+<div class="user-activity-dashboard">
+
+  <div class="section">
+    <h3 (click)="showMessagesSection = !showMessagesSection" class="section-header">
+      Messages {{ showMessagesSection ? '▲' : '▼' }}
+    </h3>
+    <div class="section-content" *ngIf="showMessagesSection">
+      <ul *ngIf="userMessages.length > 0" class="message-list">
+        <li *ngFor="let msg of userMessages">
+          <p><strong>{{ msg.name }}</strong> ({{ msg.email || 'N/A' }})</p>
+          <p>{{ msg.message }}</p>
+          <p>Status: 
+            <span [class.read]="msg.isRead">{{ msg.isRead ? 'Read' : 'Unread' }}</span> | 
+            <span [class.replied]="msg.isReplied">{{ msg.isReplied ? 'Replied' : 'Not Replied' }}</span>
+          </p>
+        </li>
+      </ul>
+      <p *ngIf="userMessages.length === 0">No messages yet.</p>
+    </div>
+  </div>
+
+ 
+  <div class="section">
+    <h3 (click)="showTestimonialSection = !showTestimonialSection" class="section-header">
+      My Testimonial {{ showTestimonialSection ? '▲' : '▼' }}
+    </h3>
+    <div class="section-content" *ngIf="showTestimonialSection">
+      <div *ngIf="userTestimonial; else noTestimonial" class="testimonial-card">
+        <p>{{ userTestimonial.feedback }}</p>
+        <p>Rating: {{ userTestimonial.rating }}/5</p>
+        <div class="actions">
+          <button (click)="openTestimonialModal()">Edit</button>
+          <button (click)="deleteTestimonial()">Delete</button>
+        </div>
+      </div>
+
+      <ng-template #noTestimonial>
+        <p>You haven't added a testimonial yet.</p>
+        <button (click)="openTestimonialModal()">Add Testimonial</button>
+      </ng-template>
+    </div>
+  </div>
+
+  
+  <div class="modal" *ngIf="showTestimonialModal">
+    <div class="modal-content">
+      <h3>{{ userTestimonial ? 'Edit' : 'Add' }} Testimonial</h3>
+      <label>Feedback</label>
+      <textarea [(ngModel)]="editedTestimonial.feedback"></textarea>
+
+      <label>Rating</label>
+      <input type="number" [(ngModel)]="editedTestimonial.rating" min="1" max="5">
+
+      <div class="modal-actions">
+        <button (click)="saveTestimonial()">Save</button>
+        <button (click)="closeTestimonialModal()">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+</div>

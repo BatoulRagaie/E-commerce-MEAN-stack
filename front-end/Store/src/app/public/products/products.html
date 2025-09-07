@@ -1,0 +1,103 @@
+<div class="products-page">
+
+  
+  <div class="filter-bar">
+    
+    <input 
+      type="text" 
+      placeholder="Search products..." 
+      [(ngModel)]="filter.search" 
+      (input)="applyFilters()" 
+    />
+
+  
+    <div class="dropdown" (mouseenter)="showSort = true" (mouseleave)="showSort = false">
+      <div class="dropdown-selected">
+        {{ getSortLabel(sortby, order) }}
+      </div>
+      <ul class="dropdown-options" *ngIf="showSort">
+        <li (click)="setSort('createdAt','desc')">Latest</li>
+        <li (click)="setSort('createdAt','asc')">Oldest</li>
+        <li (click)="setSort('price','asc')">Lowest Price</li>
+        <li (click)="setSort('price','desc')">Highest Price</li>
+        <li (click)="setSort('title','asc')">A - Z</li>
+        <li (click)="setSort('title','desc')">Z - A</li>
+      </ul>
+    </div>
+
+    
+    <div class="price-range">
+      <input type="number" placeholder="Min" [(ngModel)]="filter.minPrice" (input)="applyFilters()" />
+      <span>-</span>
+      <input type="number" placeholder="Max" [(ngModel)]="filter.maxPrice" (input)="applyFilters()" />
+    </div>
+  </div>
+
+ 
+  <div class="audience-tabs">
+    <button 
+      (click)="selectAudience(null)" 
+      [class.active]="!filter.targetAudience">
+      All Products
+    </button>
+
+    <button 
+      *ngFor="let audience of audiences" 
+      (click)="selectAudience(audience)" 
+      [class.active]="filter.targetAudience === audience">
+      {{ audience }}
+    </button>
+  </div>
+
+
+  <div class="products-page">
+
+<div class="products-grid">
+  <div
+    class="product-card"
+    *ngFor="let product of products"
+    (click)="goToDetails(product)"
+  >
+  
+    <img [src]="getImage(product.imgURL)" [alt]="product.title" />
+    <h3>{{ product.title }}</h3>
+    <p class="price">{{ product.price | currency:'EGP' }}</p>
+
+  
+    <p class="stock-warning"  *ngIf="product.stock > 0 && product.stock <= 3">
+      Only {{ product.stock }} left in stock!
+    </p>
+    <p class="out-of-stock" *ngIf="product.stock === 0">
+      Out of Stock
+    </p>
+
+    <div class="actions">
+      
+      <button 
+        class="add-btn" 
+        (click)="addToCart(product); $event.stopPropagation()" 
+        [disabled]="product.stock === 0">
+        {{ product.stock === 0 ? 'Unavailable' : 'Add to Cart' }}
+      </button>
+
+      <button 
+        class="details-btn" 
+        [routerLink]="[
+          `/${product.targetAudience}/${product.category}/${product.subcategory}/${product.route}`
+        ]" 
+        (click)="$event.stopPropagation()">
+        Show Details
+      </button>
+    </div>
+  </div>
+</div>
+
+
+
+<div class="pagination" *ngIf="totalPages > 1">
+  <button (click)="goToPage(page - 1)" [disabled]="page === 1">Prev</button>
+
+  <span>Page {{ page }} of {{ totalPages }}</span>
+
+  <button (click)="goToPage(page + 1)" [disabled]="page === totalPages">Next</button>
+</div>

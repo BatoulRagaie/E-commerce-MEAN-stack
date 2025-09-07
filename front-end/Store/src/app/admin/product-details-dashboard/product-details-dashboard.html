@@ -1,0 +1,107 @@
+<div class="product-details-page" *ngIf="product">
+  <div class="product-header">
+    <img [src]="getImage(product.imgURL)" [alt]="product.title" />
+    <div class="info">
+      <h2>{{ product.title }}</h2>
+      <p class="price">{{ product.price | currency: 'EGP' }}</p>
+      <p>{{ product.description }}</p>
+    </div>
+  </div>
+
+  
+  <div class="toggles">
+    <label class="switch">
+      <input
+        type="checkbox"
+        [checked]="product.isActive"
+        (change)="toggleActive(product)"
+      />
+      <span class="slider"></span>
+    </label>
+    <span>Active</span>
+
+    <label class="switch">
+      <input
+        type="checkbox"
+        [checked]="product.isPinned"
+        (change)="togglePinned(product)"
+      />
+      <span class="slider"></span>
+    </label>
+    <span>Pinned</span>
+
+    <label class="switch">
+      <input
+        type="checkbox"
+        [checked]="product.isDeleted"
+        (change)="toggleDeleted(product)"
+      />
+      <span class="slider"></span>
+    </label>
+    <span>Deleted</span>
+  </div>
+
+ 
+  <button class="edit-btn" (click)="openEditModal()">✏️ Edit Product</button>
+</div>
+
+
+<div class="modal-backdrop" *ngIf="showEditModal">
+  <div class="modal">
+    <h2>Edit Product</h2>
+    <form (ngSubmit)="updateProduct()" #editForm="ngForm">
+      <input
+        type="text"
+        [(ngModel)]="editProduct.title"
+        name="title"
+        required
+      />
+      <input
+        type="text"
+        [(ngModel)]="editProduct.route"
+        name="route"
+        required
+      />
+      <textarea
+        [(ngModel)]="editProduct.description"
+        name="description"
+      ></textarea>
+      <input
+        type="number"
+        [(ngModel)]="editProduct.price"
+        name="price"
+        required
+      />
+      <input
+        type="number"
+        [(ngModel)]="editProduct.stock"
+        name="stock"
+      />
+      <input
+        type="text"
+        [(ngModel)]="editProduct.category"
+        name="category"
+        required
+      />
+      <input
+        type="text"
+        [(ngModel)]="editProduct.subcategory"
+        name="subcategory"
+      />
+      <input
+        type="text"
+        [(ngModel)]="editProduct.targetAudience"
+        name="targetAudience"
+      />
+
+      <input type="file" (change)="onFileSelected($event)" />
+
+      <div class="modal-actions">
+        <button type="submit" [disabled]="!editForm.form.valid">Update</button>
+        <button type="button" class="cancel" (click)="closeEditModal()">
+          Cancel
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

@@ -1,0 +1,102 @@
+<header class="header">
+  <nav class="menu">
+    <ul>
+      <li *ngFor="let audience of targetAudiences" class="menu-item">
+        <a href="#">{{ audience }}</a>
+
+        <div class="mega-dropdown">
+          <div *ngFor="let category of categoriesMap[audience]" class="mega-column">
+            <h4>{{ category }}</h4>
+            <ul>
+              <li *ngFor="let sub of subcategoriesMap[audience]?.[category]">
+                <a href="#">{{ sub }}</a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </li>
+      <li class="menu-item">
+        <a routerLink="/products">Shop All</a>
+      </li>
+    </ul>
+  </nav>
+
+  <div class="logo">
+    <a routerLink="/">
+      {{ settings?.siteName }}
+    </a>
+  </div>
+
+  <div class="actions">
+    <div class="search-container" [class.active]="searchActive">
+      <input
+        *ngIf="searchActive"
+        type="text"
+        placeholder="Search products..."
+        [(ngModel)]="searchQuery"
+        (input)="onSearch()" />
+      <div class="search-dropdown" *ngIf="searchResults.length > 0">
+        <ul>
+          <li *ngFor="let product of searchResults | slice:0:3">
+            <a [routerLink]="['/', product.targetAudience, product.category, product.subcategory, product.route]">
+              <img [src]="getImage(product.imgURL)" alt="{{ product.title }}" />
+              <div class="info">
+                <h4 [innerHTML]="highlightMatch(product.title, searchQuery)"></h4>
+                <p [innerHTML]="highlightMatch(product.description, searchQuery)"></p>
+              </div>
+              <span class="price">{{ product.price | currency: 'EGP':'symbol':'1.0-0' }}</span>
+            </a>
+          </li>
+
+          <li class="view-all" *ngIf="searchResults.length > 3">
+            <a [routerLink]="['/search']" [queryParams]="{ search: searchQuery }"> View all results </a>
+          </li>
+        </ul>
+      </div>
+
+      <i class="bx bx-search icon" (click)="toggleSearch()"></i>
+    </div>
+
+    <a *ngIf="isLoggedIn" [routerLink]="['/user/notifications']" class="icon">
+      <i class="bx bx-bell"></i>
+    </a>
+
+    <div class="profile-menu" *ngIf="isLoggedIn; else guestProfile">
+      <i class="fa-regular fa-circle-user icon"></i>
+      <ul class="profile-dropdown">
+        <li><a [routerLink]="['/user/myprofile']"><i class="fa-regular fa-user"></i> My Profile</a></li>
+        <li><a [routerLink]="['/user/myorders']"><i class="bx bx-shopping-bag"></i> My Orders</a></li>
+        <li><a [routerLink]="['/user/myactivity']"><i class="fa-regular fa-comment-dots"></i> My Activity</a></li>
+        <li><a (click)="logout()"><i class="fa-solid fa-arrow-right-from-bracket"></i> Logout</a></li>
+      </ul>
+    </div>
+
+    <ng-template #guestProfile>
+      <a (click)="handleLoginClick()" class="icon">
+        <i class="fa-regular fa-circle-user"></i>
+      </a>
+    </ng-template>
+
+    <a routerLink="/mycart" class="icon cart-icon">
+      <i class="bx bx-cart"></i>
+      <span class="badge">{{ cartQuantity }}</span>
+    </a>
+  </div>
+</header>
+
+
+<div class="cart-confirm-overlay" *ngIf="showCartConfirm">
+  <div class="cart-confirm-modal">
+    <h3>Guest Cart Detected</h3>
+    <p>
+      You have items in your cart as a guest.<br />
+      If you log in, these items will be replaced by your user cart.<br />
+      Do you want to keep them or discard them?
+    </p>
+    <div class="buttons">
+      <button class="replace" (click)="confirmReplace()">Replace with My Cart</button>
+      <button class="cancel" (click)="cancelReplace()">Discard Guest Cart</button>
+    </div>
+  </div>
+</div>
+

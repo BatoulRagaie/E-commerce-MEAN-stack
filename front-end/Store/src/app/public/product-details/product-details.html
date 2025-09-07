@@ -1,0 +1,48 @@
+<div class="product-details" *ngIf="product">
+  
+  <div class="image-section">
+    <img [src]="getImage(product.imgURL)" [alt]="product.title" />
+  </div>
+
+  <div class="info-section">
+    <h1 class="title">{{ product.title }}</h1>
+    <p class="description">{{ product.description }}</p>
+    <p class="price">{{ product.price | currency: 'EGP':'symbol':'1.0-0' }}</p>
+
+   
+    <div class="stock-status" *ngIf="product.stock > 0">
+      <span *ngIf="product.stock <= 3" class="low-stock">
+        Only {{ product.stock }} left in stock!
+      </span>
+      <span *ngIf="product.stock > 3" class="in-stock">In Stock</span>
+    </div>
+    <div class="out-stock" *ngIf="product.stock === 0">
+      Out of Stock
+    </div>
+
+    
+    <div class="quantity-control" *ngIf="product.stock > 0">
+      <button 
+        (click)="quantity = quantity - 1" 
+        [disabled]="quantity <= 1">
+        -
+      </button>
+
+      <span>{{ quantity }}</span>
+
+      <button 
+        (click)="quantity = quantity + 1" 
+        [disabled]="quantity >= product.stock">
+        +
+      </button>
+    </div>
+
+    
+    <button 
+      class="add-to-cart"
+      [disabled]="product.stock === 0"
+      (click)="addToCart(product, quantity)">
+      {{ product.stock === 0 ? 'Unavailable' : 'Add to Cart' }}
+    </button>
+  </div>
+</div>

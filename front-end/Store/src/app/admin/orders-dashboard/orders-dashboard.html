@@ -1,0 +1,160 @@
+<div class="orders-dashboard">
+    <header class="od-header">
+        <h2>Orders Dashboard</h2>
+
+        <div class="od-controls">
+            <button class="btn" (click)="applyFilters()">Apply</button>
+            <button class="btn outline" (click)="clearFilters()">Clear</button>
+        </div>
+    </header>
+
+   
+    <section class="filters card">
+        <div class="row">
+            <label>
+                Status
+                <select [(ngModel)]="filters.status">
+                    <option value="">Any</option>
+                    <option *ngFor="let s of statusOptions" [value]="s">{{ s }}</option>
+                </select>
+            </label>
+
+            <label>
+                User Email
+                <input type="text" [(ngModel)]="filters.userEmail" placeholder="email@example.com" />
+            </label>
+
+            <label>
+                User Phone
+                <input type="text" [(ngModel)]="filters.userPhone" placeholder="01XXXXXXXXX" />
+            </label>
+
+            <label>
+                User Name
+                <input type="text" [(ngModel)]="filters.userName" placeholder="First or Last name" />
+            </label>
+        </div>
+
+        <div class="row">
+            <label>
+                Order #
+                <input type="text" [(ngModel)]="filters.orderNumber" placeholder="e.g. 12345" />
+            </label>
+
+            <label>
+                From
+                <input type="date" [(ngModel)]="filters.fromDate" />
+            </label>
+
+            <label>
+                To
+                <input type="date" [(ngModel)]="filters.toDate" />
+            </label>
+
+            <label>
+                Governorate
+                <input type="text" [(ngModel)]="filters.governorate" placeholder="Cairo" />
+            </label>
+
+            <label>
+                City
+                <input type="text" [(ngModel)]="filters.city" placeholder="Nasr City" />
+            </label>
+
+            <label>
+                District
+                <input type="text" [(ngModel)]="filters.district" placeholder="District" />
+            </label>
+        </div>
+    </section>
+
+   
+    <section class="orders-list">
+        <div *ngIf="loading" class="center">Loading orders…</div>
+        <div *ngIf="error" class="center error">{{ error }}</div>
+
+        <div class="order-row card" *ngFor="let o of orders">
+            <div class="left">
+                <div class="meta">
+                    <div class="order-number">
+                        <strong>#{{ o.orderNumber }}</strong>
+                        <span class="muted">• {{ o.createdAt | date:'short' }}</span>
+                        <span *ngIf="o.isSeen" class="badge new">NEW</span>
+                    </div>
+
+                    <div class="customer">
+                        <div class="name">{{ o.user?.firstName }} {{ o.user?.lastName }}</div>
+                        <div class="email">{{ o.user?.email || o.phone }}</div>
+                    </div>
+
+                    <div class="address muted">
+                        {{ o.address?.buildingNumber }}, {{ o.address?.street }}, {{ o.address?.city }}
+                    </div>
+
+                    <div class="summary muted">
+                        {{ o.totalQuantity }} items — {{ o.totalPrice | currency:'EGP':'symbol':'1.0-0' }}
+                    </div>
+                </div>
+            </div>
+
+            <div class="right">
+                <div class="status-preview">
+                    <span class="label">Status</span>
+                    <strong class="status">{{ getActiveStatus(o) }}</strong>
+                </div>
+
+                <div class="actions">
+                    <button class="btn" (click)="viewOrder(o)">View Details</button>
+                    <button class="btn" *ngIf="canChangeStatus(o)" (click)="openStatusModal(o)">
+                        Change Status
+                    </button>
+
+                </div>
+            </div>
+        </div>
+
+        <div *ngIf="orders?.length === 0 && !loading" class="center muted">No orders found</div>
+    </section>
+
+    
+    <footer class="pagination">
+        <button (click)="goToPage(page - 1)" [disabled]="page === 1">Prev</button>
+        <span>Page {{ page }} / {{ totalPages }}</span>
+        <button (click)="goToPage(page + 1)" [disabled]="page === totalPages">Next</button>
+    </footer>
+
+    
+    <div class="modal-backdrop" *ngIf="showStatusModal">
+        <div class="modal-card">
+            <h3>Change Order Status</h3>
+
+            <div class="form-row">
+                <label>Status</label>
+                <select [(ngModel)]="newStatus">
+                    <option value="">Select</option>
+                    <option *ngFor="let s of getAvailableStatuses(selectedOrderForStatus!)" [value]="s">
+                        {{ stateLabels[s] || s }}
+                    </option>
+                </select>
+            </div>
+
+            <label for="occurredAt">Occurred At</label>
+            <input type="datetime-local" id="occurredAt" [(ngModel)]="statusOccurredAt" name="occurredAt" required />
+
+            <div *ngIf="newStatus === 'canceled_by_admin' || newStatus === 'rejected'" class="form-row">
+                <label>Reason (required)</label>
+                <textarea [(ngModel)]="statusReason" rows="4"></textarea>
+            </div>
+
+            <div class="modal-actions">
+                <button class="btn" (click)="submitStatusChange()">Save</button>
+                <button class="btn outline" (click)="closeStatusModal()">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+   
+    <div *ngIf="toastMessage" class="toast" [ngClass]="toastType">
+        {{ toastMessage }}
+    </div>
+</div>

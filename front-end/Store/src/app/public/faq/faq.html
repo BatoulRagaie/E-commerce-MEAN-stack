@@ -1,0 +1,25 @@
+<div class="faq">
+  
+  <ul class="faq-tabs">
+    <li *ngFor="let cat of categories"
+        (click)="selectCategory(cat)"
+        [class.active]="cat === selectedCategory">
+      {{ cat }}
+    </li>
+  </ul>
+
+  
+  <div class="faq-list">
+    <div class="faq-item" *ngFor="let q of filteredFaqs">
+      <div class="faq-question" (click)="toggleAnswer(q)">
+        <span>{{ q.question }}</span>
+        <span class="icon">
+          <i [ngClass]="q.open ? 'fa fa-chevron-up' : 'fa fa-chevron-down'"></i>
+        </span>
+      </div>
+      <div class="faq-answer" *ngIf="q.open">
+        <p>{{ q.answer }}</p>
+      </div>
+    </div>
+  </div>
+</div>

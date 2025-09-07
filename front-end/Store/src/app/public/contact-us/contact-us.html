@@ -1,0 +1,94 @@
+<section class="contact">
+  <div class="contact__wrapper">
+    <header class="contact__header">
+      <h1>Contact Us</h1>
+      <p>We usually reply within 1–2 business days.</p>
+    </header>
+
+    <div class="contact__content">
+      
+      <div class="contact__form-wrapper">
+       
+        <div *ngIf="isLoggedIn" class="contact__notice">
+          <i class="bx bx-user-check"></i>
+          You’re signed in — we’ll use your account name and email automatically.
+        </div>
+
+        <form [formGroup]="form" (ngSubmit)="onSubmit()" class="contact__form" novalidate>
+         
+          <div class="grid" *ngIf="!isLoggedIn">
+            <div class="field">
+              <label for="name">Name</label>
+              <input id="name" type="text" formControlName="name" placeholder="Your full name" />
+              <div class="error" *ngIf="f['name'].touched && f['name'].invalid">
+                <span *ngIf="f['name'].errors?.['required']">Name is required.</span>
+                <span *ngIf="f['name'].errors?.['minlength']">Name must be at least 2 characters.</span>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="email">Email</label>
+              <input id="email" type="email" formControlName="email" placeholder="your@email.com" />
+              <div class="error" *ngIf="f['email'].touched && f['email'].invalid">
+                <span *ngIf="f['email'].errors?.['required']">Email is required.</span>
+                <span *ngIf="f['email'].errors?.['email']">Please enter a valid email.</span>
+                <span *ngIf="f['email'].errors?.['pattern']">Please enter a valid email.</span>
+              </div>
+            </div>
+          </div>
+
+          
+          <div class="field">
+            <label>Subject</label>
+            <div class="dropdown" (click)="toggleDropdown()">
+              <div class="dropdown-selected">
+                {{ form.value.category || 'Select subject' }}
+                <i class="fa" [ngClass]="dropdownOpen ? 'fa-chevron-up' : 'fa-chevron-down'"></i>
+              </div>
+              <ul class="dropdown-options" *ngIf="dropdownOpen">
+                <li *ngFor="let c of categories" (click)="selectCategory(c); $event.stopPropagation()">
+                  {{ c }}
+                </li>
+              </ul>
+            </div>
+            <div class="error" *ngIf="f['category'].touched && f['category'].invalid">
+              <span>Subject is required.</span>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="message">Message</label>
+            <textarea id="message" rows="6" formControlName="message" placeholder="Write your message here..."></textarea>
+            <div class="error" *ngIf="f['message'].touched && f['message'].invalid">
+              <span *ngIf="f['message'].errors?.['required']">Message is required.</span>
+              <span *ngIf="f['message'].errors?.['minlength']">Message must be at least 10 characters.</span>
+            </div>
+          </div>
+
+          <button class="btn" type="submit" [disabled]="submitting || form.invalid">
+            <span *ngIf="!submitting">Send Message</span>
+            <span *ngIf="submitting" class="spinner"></span>
+          </button>
+
+          <p class="success" *ngIf="submitSuccess">Your message has been sent. Thank you!</p>
+          <p class="error global" *ngIf="submitError">{{ submitError }}</p>
+        </form>
+      </div>
+
+     
+      <div class="contact__info">
+        <h3>Get in touch</h3>
+        <p><i class="fa fa-map-marker"></i> {{settings?.address}}</p>
+        <p><i class="fa fa-envelope"></i> {{settings?.companyEmail?.email}}</p>
+        <p><i class="fa fa-phone"></i> {{settings?.phone}}</p>
+       <div class="contact__social" *ngIf="settings?.socialLinks?.length">
+                <a *ngFor="let s of settings?.socialLinks" class="contact__social-link" [href]="s.url" target="_blank"
+                    rel="noopener">
+                    <i [ngClass]="getSocialIcon(s.name)"></i>
+                </a>
+
+            </div>
+      </div>
+    </div>
+  </div>
+</section>

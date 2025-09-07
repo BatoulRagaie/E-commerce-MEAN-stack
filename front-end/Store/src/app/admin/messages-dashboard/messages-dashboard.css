@@ -1,0 +1,97 @@
+.messages-dashboard {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 1rem;
+  font-family: Arial, sans-serif;
+}
+
+h2 {
+  text-align: center;
+  margin-bottom: 1rem;
+}
+
+.messages-list {
+  list-style: none;
+  padding: 0;
+}
+
+.messages-list li {
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  margin-bottom: 0.8rem;
+  padding: 0.8rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #fafafa;
+  transition: background 0.3s;
+}
+
+.messages-list li.read {
+  background-color: #e0e0e0;
+}
+
+.message-header {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.sender {
+  font-weight: bold;
+}
+
+.category {
+  font-size: 0.9rem;
+  color: #555;
+}
+
+.status {
+  font-size: 0.8rem;
+  font-weight: bold;
+}
+
+.status.read {
+  color: green;
+}
+
+.status:not(.read) {
+  color: red;
+}
+
+.message-actions button {
+  margin-left: 0.5rem;
+  padding: 0.3rem 0.6rem;
+  border: none;
+  background-color: #007bff;
+  color: white;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.message-actions button:hover {
+  background-color: #0056b3;
+}
+
+.pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: 1rem;
+  gap: 1rem;
+}
+
+.pagination button {
+  padding: 0.4rem 0.8rem;
+  border: none;
+  background-color: #007bff;
+  color: white;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.pagination button:disabled {
+  background-color: #aaa;
+  cursor: not-allowed;
+}

@@ -1,0 +1,24 @@
+<div class="messages-dashboard">
+  <h2>Admin Messages Dashboard</h2>
+
+  <ul class="messages-list">
+    <li *ngFor="let msg of messages" [class.read]="msg.isRead">
+      <div class="message-header">
+        <span class="sender">{{ msg.name }} ({{ msg.email || 'No Email' }})</span>
+        <span class="category">{{ msg.category }}</span>
+        <span class="status" [class.read]="msg.isRead">{{ msg.isRead ? 'Read' : 'Unread' }}</span>
+      </div>
+      <div class="message-actions">
+        <button (click)="goToMessage(msg._id)">Show Message</button>
+        <button *ngIf="!msg.isRead" (click)="markAsRead(msg)">Mark as Read</button>
+      </div>
+    </li>
+  </ul>
+
+  
+  <div class="pagination">
+    <button (click)="prevPage()" [disabled]="currentPage === 1">Prev</button>
+    <span>Page {{ currentPage }} of {{ pages?.totalPages || 1 }}</span>
+    <button (click)="nextPage()" [disabled]="currentPage === pages?.totalPages">Next</button>
+  </div>
+</div>

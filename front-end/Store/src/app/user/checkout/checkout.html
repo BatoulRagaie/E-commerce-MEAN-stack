@@ -1,0 +1,73 @@
+<main class="checkout-page">
+ 
+  <section class="user-info card">
+    <h2>Shipping Details</h2>
+
+    
+    <div class="form-group">
+      <label>Address</label>
+      <ng-container *ngIf="addresses.length > 0; else addAddress">
+        <select [(ngModel)]="selectedAddress">
+          <option *ngFor="let addr of addresses" [ngValue]="addr">
+            {{ addr.buildingNumber }}, {{ addr.street }}, {{ addr.city }}
+          </option>
+        </select>
+      </ng-container>
+      <ng-template #addAddress>
+        <input type="text" placeholder="Building Number" [(ngModel)]="newAddress.buildingNumber" />
+        <input type="text" placeholder="Flat Number" [(ngModel)]="newAddress.flatNumber" />
+        <input type="text" placeholder="Street" [(ngModel)]="newAddress.street" />
+        <input type="text" placeholder="City" [(ngModel)]="newAddress.city" />
+        <input type="text" placeholder="Governorate" [(ngModel)]="newAddress.governorate" />
+      </ng-template>
+    </div>
+
+    
+    <div class="form-group">
+      <label>Phone</label>
+      <ng-container *ngIf="phones.length > 0; else addPhone">
+        <select [(ngModel)]="selectedPhone">
+          <option *ngFor="let phone of phones" [ngValue]="phone">
+            {{ phone.number }}
+          </option>
+        </select>
+      </ng-container>
+      <ng-template #addPhone>
+        <input type="text" placeholder="Enter Phone Number" [(ngModel)]="newPhone.number" />
+      </ng-template>
+    </div>
+
+    
+    <div class="form-group">
+      <label>Notes (optional)</label>
+      <textarea [(ngModel)]="notes" placeholder="Any special instructions?"></textarea>
+    </div>
+
+    <button (click)="placeOrder()" [disabled]="loading">
+      {{ loading ? 'Placing Order...' : 'Place Order' }}
+    </button>
+  </section>
+
+  
+  <aside class="order-summary card">
+    <h2>Your Cart</h2>
+    <div *ngFor="let item of cart" class="order-item">
+      <img [src]="getImage(item.product.imgURL)" [alt]="item.product.title" />
+      <div class="info">
+        <h5>{{ item.product.title }}</h5>
+        <p>Qty: {{ item.quantity }}</p>
+        <p>{{ item.totalPrice | currency:'EGP':'symbol':'1.0-0' }}</p>
+      </div>
+    </div>
+    <hr />
+    <div class="summary-footer">
+      <h4>Total: {{ totalPrice | currency:'EGP':'symbol':'1.0-0' }}</h4>
+      <p>{{ totalQuantity }} items</p>
+    </div>
+  </aside>
+</main>
+
+
+<div *ngIf="toastMessage" class="toast" [ngClass]="toastType">
+  {{ toastMessage }}
+</div>

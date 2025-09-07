@@ -1,0 +1,58 @@
+<form [formGroup]="registerForm" (ngSubmit)="onSubmit()" novalidate>
+
+  <div>
+    <label>First Name</label>
+    <input type="text" formControlName="firstName" [ngClass]="{'is-invalid': registerForm.get('firstName')?.invalid && registerForm.get('firstName')?.touched}">
+    <div class="error" *ngIf="registerForm.get('firstName')?.errors?.['required'] && registerForm.get('firstName')?.touched">
+      First name is required
+    </div>
+    <div class="error" *ngIf="registerForm.get('firstName')?.errors?.['minlength']">
+      Minimum 2 characters
+    </div>
+  </div>
+
+  
+  <div>
+    <label>Last Name</label>
+    <input type="text" formControlName="lastName" [ngClass]="{'is-invalid': registerForm.get('lastName')?.invalid && registerForm.get('lastName')?.touched}">
+    <div class="error" *ngIf="registerForm.get('lastName')?.errors?.['required'] && registerForm.get('lastName')?.touched">
+      Last name is required
+    </div>
+    <div class="error" *ngIf="registerForm.get('lastName')?.errors?.['minlength']">
+      Minimum 2 characters
+    </div>
+  </div>
+
+  
+  <div>
+    <label>Email</label>
+    <input type="email" formControlName="email" [ngClass]="{'is-invalid': registerForm.get('email')?.invalid && registerForm.get('email')?.touched}">
+    <div class="error" *ngIf="registerForm.get('email')?.errors?.['required'] && registerForm.get('email')?.touched">
+      Email is required
+    </div>
+    <div class="error" *ngIf="registerForm.get('email')?.errors?.['email']">
+      Invalid email format
+    </div>
+    <div class="error" *ngIf="registerForm.get('email')?.errors?.['serverError']">
+  {{ registerForm.get('email')?.errors?.['serverError'] }}
+</div>
+
+  </div>
+
+ 
+  <div>
+    <label>Password</label>
+    <input type="password" formControlName="password" [ngClass]="{'is-invalid': registerForm.get('password')?.invalid && registerForm.get('password')?.touched}">
+    <div class="error" *ngIf="registerForm.get('password')?.errors?.['required'] && registerForm.get('password')?.touched">
+      Password is required
+    </div>
+    <div class="error" *ngIf="registerForm.get('password')?.errors?.['minlength']">
+      Password must be at least 8 characters
+    </div>
+    <div class="error" *ngIf="registerForm.get('password')?.errors?.['pattern']">
+      Must contain uppercase, lowercase, number, and special character
+    </div>
+  </div>
+
+  <button type="submit">Register</button>
+</form>

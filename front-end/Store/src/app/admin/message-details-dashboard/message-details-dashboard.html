@@ -1,0 +1,35 @@
+<div class="message-details-dashboard">
+  <button class="back-btn" (click)="goBack()">← Back to Messages</button>
+
+  <div class="message-card">
+    <h3>Message Details</h3>
+
+    <div class="message-info">
+      <p><strong>Name:</strong> {{ message.name }}</p>
+      <p><strong>Email:</strong> {{ message.email || 'N/A' }}</p>
+      <p><strong>Category:</strong> {{ message.category }}</p>
+      <p><strong>Status:</strong> 
+        <span [class.read]="message.isRead">{{ message.isRead ? 'Read' : 'Unread' }}</span>
+        | 
+        <span [class.replied]="message.isReplied">{{ message.isReplied ? 'Replied' : 'Not Replied' }}</span>
+      </p>
+    </div>
+
+    <div class="message-content">
+      <h4>Message:</h4>
+      <p>{{ message.message }}</p>
+    </div>
+
+    <div class="reply-section">
+      <h4>Reply:</h4>
+      <div *ngIf="message.isReplied">
+        <p>{{ message.reply }}</p>
+      </div>
+
+      <div *ngIf="!message.isReplied">
+        <textarea [(ngModel)]="replyText" placeholder="Type your reply here..."></textarea>
+        <button (click)="sendReply()" [disabled]="!replyText.trim()">Send Reply</button>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,84 @@
+.message-details-dashboard {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 1rem;
+  font-family: Arial, sans-serif;
+}
+
+.back-btn {
+  background: none;
+  border: none;
+  color: #007bff;
+  cursor: pointer;
+  font-size: 1rem;
+  margin-bottom: 1rem;
+}
+
+.back-btn:hover {
+  text-decoration: underline;
+}
+
+.message-card {
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  padding: 1rem;
+  background-color: #fafafa;
+}
+
+.message-info p {
+  margin: 0.3rem 0;
+}
+
+.message-info span.read {
+  color: green;
+  font-weight: bold;
+}
+
+.message-info span.replied {
+  color: blue;
+  font-weight: bold;
+}
+
+.message-info span:not(.read):not(.replied) {
+  color: red;
+  font-weight: bold;
+}
+
+.message-content {
+  margin-top: 1rem;
+  padding: 0.5rem;
+  background-color: #fff;
+  border-radius: 6px;
+  border: 1px solid #ddd;
+}
+
+.message-content h4 {
+  margin-top: 0;
+}
+
+.reply-section {
+  margin-top: 1rem;
+}
+
+.reply-section textarea {
+  width: 100%;
+  min-height: 80px;
+  padding: 0.5rem;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  margin-bottom: 0.5rem;
+}
+
+.reply-section button {
+  padding: 0.4rem 0.8rem;
+  border: none;
+  background-color: #007bff;
+  color: white;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.reply-section button:disabled {
+  background-color: #aaa;
+  cursor: not-allowed;
+}

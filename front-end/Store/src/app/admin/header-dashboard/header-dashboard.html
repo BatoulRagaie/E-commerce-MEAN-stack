@@ -1,0 +1,8 @@
+<nav class="admin-header">
+  <ul>
+    <li *ngFor="let link of navLinks" [class.active]="isActive(link)">
+      <a [routerLink]="link.path">{{ link.label }}</a>
+    </li>
+
+  </ul>
+</nav>

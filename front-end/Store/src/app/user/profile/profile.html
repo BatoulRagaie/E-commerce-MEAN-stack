@@ -1,0 +1,127 @@
+<div class="profile-container" *ngIf="user" >
+  
+ 
+  <section class="profile-section">
+    <h2><i class="fas fa-user"></i> Personal Information</h2>
+    <div class="section-content">
+      <p><strong>Name:</strong> {{ user.firstName }} {{ user.lastName }}</p>
+      <p><strong>Email:</strong> {{ user.email }}</p>
+      <button (click)="openEditNameModal()" class="edit-btn">
+        <i class="fas fa-edit"></i> Edit
+      </button>
+    </div>
+  </section>
+
+  <section class="profile-section">
+    <h2><i class="fas fa-lock"></i> Password</h2>
+    <div class="section-content">
+      <p>********</p>
+      <button (click)="openEditPasswordModal()" class="edit-btn">
+        <i class="fas fa-key"></i> Change Password
+      </button>
+    </div>
+  </section>
+
+ 
+  <section class="profile-section">
+    <h2><i class="fas fa-phone"></i> Phones</h2>
+    <div class="section-content">
+      <div *ngFor="let phone of user.phones">
+        <p>{{ phone.number }}</p>
+        <button (click)="editPhone(phone)" class="icon-btn"><i class="fas fa-edit"></i></button>
+        <button (click)="deletePhone(phone._id)" class="icon-btn danger"><i class="fas fa-trash"></i></button>
+      </div>
+      <button (click)="addPhone()" class="add-btn">
+        <i class="fas fa-plus-circle"></i> Add Phone
+      </button>
+    </div>
+  </section>
+
+  
+  <section class="profile-section">
+    <h2><i class="fas fa-map-marker-alt"></i> Addresses</h2>
+    <div class="section-content">
+      <div *ngFor="let address of user.addresses" class="address-card">
+        <p>{{ address.street }}, {{ address.city }}, {{ address.governorate }}</p>
+        <p>Building: {{ address.buildingNumber }}, Flat: {{ address.flatNumber }}</p>
+        <button (click)="editAddress(address)" class="icon-btn"><i class="fas fa-edit"></i></button>
+        <button (click)="deleteAddress(address._id)" class="icon-btn danger"><i class="fas fa-trash"></i></button>
+      </div>
+      <button (click)="addAddress()" class="add-btn">
+        <i class="fas fa-plus-circle"></i> Add Address
+      </button>
+    </div>
+  </section>
+
+</div>
+
+
+<div class="modal-backdrop" *ngIf="showModal">
+  <div class="modal">
+    <h2>{{ modalTitle }}</h2>
+
+   
+    <form (ngSubmit)="onSubmitModal()" [formGroup]="modalForm">
+
+      
+      <div *ngIf="modalType === 'name'">
+        <label>First Name</label>
+        <input formControlName="firstName" type="text" />
+
+        <label>Last Name</label>
+        <input formControlName="lastName" type="text" />
+      </div>
+
+      
+      <div *ngIf="modalType === 'password'">
+        <label>Old Password</label>
+        <input formControlName="oldPassword" type="password" />
+
+        <label>New Password</label>
+        <input formControlName="newPassword" type="password" />
+        <div class="error" *ngIf="modalForm.get('newPassword')?.errors?.['required'] && modalForm.get('newPassword')?.touched">
+      Password is required
+    </div>
+    <div class="error" *ngIf="modalForm.get('newPassword')?.errors?.['minlength']">
+      Password must be at least 8 characters
+    </div>
+    <div class="error" *ngIf="modalForm.get('newPassword')?.errors?.['pattern']">
+      Must contain uppercase, lowercase, number, and special character
+    </div>
+    <div class="error" *ngIf="uncorrectPassword">
+      Uncorrect Password, please try again
+    </div>
+      </div>
+
+     
+      <div *ngIf="modalType === 'phone'">
+        <label>Phone Number</label>
+        <input formControlName="number" type="text" />
+      </div>
+
+      
+      <div *ngIf="modalType === 'address'">
+        <label>Street</label>
+        <input formControlName="street" type="text" />
+        
+        <label>Building</label>
+        <input formControlName="buildingNumber" type="text" />
+
+        <label>Flat</label>
+        <input formControlName="flatNumber" type="text" />
+
+        <label>City</label>
+        <input formControlName="city" type="text" />
+
+        <label>Governorate</label>
+        <input formControlName="governorate" type="text" />
+      </div>
+
+      <div class="modal-actions">
+        <button type="submit" class="confirm" [disabled]="modalForm.invalid">Save</button>
+        <button type="button" class="cancel" (click)="closeModal()">Cancel</button>
+      </div>
+    </form>
+  </div>
+</div>
+

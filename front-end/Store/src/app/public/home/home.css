@@ -1,0 +1,175 @@
+/* Hero Section */
+.hero {
+  position: relative;
+background-position: top center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  color: #fff;
+  text-align: center;
+  padding: 8rem 2rem;
+  border-radius: 1rem;
+  margin-bottom: 3rem;
+  overflow: hidden;
+}
+
+/* الطبقة الغامقة فوق الصورة */
+.hero::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.45); /* غامق بسيط */
+  border-radius: 1rem;
+  z-index: 1;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2; /* عشان يظهر النص فوق الطبقة */
+}
+
+.hero-content h1 {
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: .5rem;
+}
+
+.hero-content p {
+  font-size: 1.1rem;
+  margin-bottom: 1.5rem;
+  color: #f1f1f1;
+}
+
+
+.btn-shop {
+  display: inline-block;
+  padding: .8rem 1.5rem;
+  background: #000;
+  color: #fff;
+  border-radius: 2rem;
+  text-decoration: none;
+  font-weight: 600;
+  transition: background 0.3s ease;
+}
+
+.btn-shop:hover {
+  background: #333;
+}
+
+/* Section titles */
+.section-title {
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: #222;
+  margin-bottom: 1rem;
+  text-align: center;
+}
+
+.home {
+  padding: 2rem;
+}
+/* Section container */
+.pinnedProducts {
+  padding: 2rem;
+  background: #f9f8f6; /* beige background */
+}
+
+/* Grid system */
+.pinnedProducts-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1.5rem;
+}
+
+/* Product card */
+.pinnedProducts-card {
+  background: #fff;
+  border: 1px solid #e0e0e0;
+  border-radius: 1rem;
+  padding: 1rem;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.pinnedProducts-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 6px 16px rgba(0,0,0,0.1);
+}
+
+/* Product image */
+.pinnedProducts-card img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  border-radius: .75rem;
+  margin-bottom: .75rem;
+}
+
+/* Title */
+.pinnedProducts-card h3 {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #222;
+  margin-bottom: .4rem;
+}
+
+/* Price */
+.pinnedProducts-card .price {
+  font-weight: bold;
+  font-size: 1rem;
+  color: #444;
+  margin-bottom: .6rem;
+}
+
+/* Description */
+.pinnedProducts-card .description {
+  font-size: 0.9rem;
+  color: #555;
+  line-height: 1.4;
+  display: -webkit-box;
+  -webkit-line-clamp: 1;   /* show one line only */
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-bottom: .6rem;
+}
+
+/* Show more link */
+.pinnedProducts-card .show-more {
+  align-self: flex-start;
+  font-size: 0.85rem;
+  color: #000;
+  font-weight: 500;
+  cursor: pointer;
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: color 0.2s ease, border-bottom 0.2s ease;
+}
+
+.pinnedProducts-card .show-more:hover {
+  color: #333;
+  border-bottom: 1px solid #333;
+}
+
+
+  .testimonials {
+    .slider {
+      display: flex;
+      overflow-x: auto;
+      scroll-behavior: smooth;
+      gap: 1.5rem;
+    }
+
+    .slide {
+      min-width: 300px;
+      padding: 1rem;
+      background: #fff;
+      border-radius: 10px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+  }

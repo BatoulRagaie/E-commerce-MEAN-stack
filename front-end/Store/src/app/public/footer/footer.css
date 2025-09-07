@@ -1,0 +1,80 @@
+/* Base */
+.footer {
+  background: #111; color: #eee;
+  padding: 48px 24px 20px; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+.footer a { color: #ddd; text-decoration: none; transition: color .2s ease; }
+.footer a:hover { color: #fff; }
+
+/* Top grid */
+.footer__top {
+  display: grid;
+  grid-template-columns: 1.2fr .8fr .8fr 1fr;
+  gap: 32px; max-width: 1200px; margin: 0 auto 24px;
+}
+
+/* Brand/About */
+.footer__brand {}
+.footer__logo { width: 140px; height: auto; display: block; margin-bottom: 10px; filter: brightness(1.05); }
+.footer__sitename { margin: 0 0 6px; font-size: 18px; font-weight: 700; letter-spacing: .5px; }
+.footer__about { margin: 0 0 14px; color: #cfcfcf; line-height: 1.6; }
+
+.footer__contact { list-style: none; margin: 0 0 12px; padding: 0; display: grid; gap: 6px; }
+.footer__contact i { font-size: 18px; margin-right: 8px; vertical-align: middle; }
+
+/* Social */
+.footer__social { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.footer__social-link {
+  background: #1b1b1b; padding: 6px 10px; border-radius: 999px; font-size: 13px;
+  border: 1px solid #2a2a2a;
+}
+.footer__social-link:hover { background: #222; border-color: #3a3a3a; }
+
+/* Columns */
+.footer__col h4, .footer__newsletter h4 {
+  margin: 0 0 10px; font-size: 16px; font-weight: 700; color: #fff;
+}
+.footer__col ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.footer__col a { color: #cfcfcf; }
+.footer__col a:hover { color: #fff; }
+
+/* Newsletter */
+.footer__newsletter p { margin: 0 0 10px; color: #cfcfcf; }
+.footer__form { display: flex; gap: 8px; }
+.footer__form input {
+  flex: 1; padding: 10px 12px; border-radius: 8px; border: 1px solid #2a2a2a;
+  background: #181818; color: #eee; outline: none;
+}
+.footer__form input::placeholder { color: #9a9a9a; }
+.footer__form button {
+  padding: 10px 14px; border-radius: 8px; border: 1px solid #2a2a2a;
+  background: #f0e6d8; color: #111; font-weight: 700; cursor: pointer; transition: transform .15s ease;
+}
+.footer__form button:hover { transform: translateY(-1px); }
+
+/* Payment badges (بسيطة) */
+.footer__payments { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+.footer__payments span {
+  font-size: 12px; background: #1b1b1b; color: #bbb;
+  padding: 4px 8px; border-radius: 6px; border: 1px solid #2a2a2a;
+}
+
+/* Bottom bar */
+.footer__bottom {
+  border-top: 1px solid #1f1f1f; max-width: 1200px; margin: 18px auto 0; padding-top: 14px;
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+}
+.footer__bottom p { margin: 0; color: #bfbfbf; font-size: 13px; }
+.footer__legal { display: flex; gap: 16px; }
+.footer__legal a { color: #bfbfbf; font-size: 13px; }
+.footer__legal a:hover { color: #fff; }
+
+/* Responsive */
+@media (max-width: 992px) {
+  .footer__top { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 640px) {
+  .footer__top { grid-template-columns: 1fr; }
+  .footer { padding: 36px 16px 16px; }
+  .footer__bottom { flex-direction: column; align-items: flex-start; }
+}

@@ -1,0 +1,124 @@
+.dashboard-container {
+  max-width: 1000px;
+  margin: 30px auto;
+  padding: 20px;
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.dashboard-container h2 {
+  font-size: 24px;
+  margin-bottom: 20px;
+  color: #222;
+  text-align: center;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+/* ---------- Filters ---------- */
+.filters {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 25px;
+}
+
+.filters button {
+  padding: 8px 18px;
+  border: 1px solid #ccc;
+  border-radius: 25px;
+  background: #f9f9f9;
+  cursor: pointer;
+  font-size: 14px;
+  transition: all 0.3s ease;
+}
+
+.filters button:hover {
+  background: #eee;
+}
+
+.filters button.active {
+  background: #222;
+  color: #fff;
+  border-color: #222;
+}
+
+/* ---------- Testimonial Card ---------- */
+.testimonial-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  background: #fafafa;
+  border: 1px solid #eaeaea;
+  border-radius: 14px;
+  padding: 16px 20px;
+  margin-bottom: 15px;
+  transition: box-shadow 0.3s ease;
+}
+
+.testimonial-card:hover {
+  box-shadow: 0 6px 14px rgba(0,0,0,0.08);
+}
+
+.info h3 {
+  margin: 0 0 8px;
+  font-size: 18px;
+  color: #333;
+}
+
+.info p {
+  margin: 0 0 10px;
+  color: #555;
+  line-height: 1.4;
+}
+
+.info small {
+  color: #999;
+  font-size: 12px;
+}
+
+/* ---------- Actions ---------- */
+.actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: flex-end;
+}
+
+.toggle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.toggle input[type="checkbox"] {
+  transform: scale(1.2);
+  accent-color: #222;
+}
+
+.btn.danger {
+  padding: 6px 14px;
+  border: none;
+  background: #e63946;
+  color: #fff;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 13px;
+  transition: background 0.3s ease;
+}
+
+.btn.danger:hover {
+  background: #c92c3a;
+}
+
+/* ---------- Loading ---------- */
+.loading {
+  text-align: center;
+  font-size: 16px;
+  color: #555;
+  margin: 20px 0;
+}

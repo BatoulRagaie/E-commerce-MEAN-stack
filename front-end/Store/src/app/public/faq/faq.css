@@ -1,0 +1,49 @@
+.faq {
+  max-width: 800px;
+  margin: auto;
+  padding: 2rem;
+}
+
+.faq-tabs {
+  display: flex;
+  list-style: none;
+  gap: 1rem;
+  margin-bottom: 2rem;
+  padding: 0;
+  border-bottom: 2px solid #eee;
+}
+
+.faq-tabs li {
+  padding: 0.5rem 1rem;
+  cursor: pointer;
+  font-weight: 600;
+  color: #555;
+}
+
+.faq-tabs li.active {
+  border-bottom: 3px solid #000;
+  color: #000;
+}
+
+.faq-list {
+  border-radius: 0.5rem;
+}
+
+.faq-item {
+  border-bottom: 1px solid #eee;
+  padding: 1rem 0;
+}
+
+.faq-question {
+  display: flex;
+  justify-content: space-between;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 1.1rem;
+}
+
+.faq-answer {
+  margin-top: 0.5rem;
+  padding-left: 1rem;
+  color: #444;
+}

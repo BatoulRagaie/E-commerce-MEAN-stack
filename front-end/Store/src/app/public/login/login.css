@@ -1,0 +1,106 @@
+/* ====== فورم اللوجين / الريجستر ====== */
+form {
+  max-width: 400px;
+  margin: 50px auto;
+  padding: 25px;
+  background: #fff; /* أبيض زي الخلفية العامة */
+  border-radius: 12px;
+  border: 1px solid #e0e0e0; /* نفس البوردر بتاع الهيدر */
+  box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  transition: all 0.3s ease-in-out;
+}
+
+form:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+}
+
+form label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #111; /* غامق زي اللوجو */
+}
+
+form input {
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 15px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 14px;
+  background: #f9f9f9; /* رمادي فاتح */
+  color: #333;
+  transition: all 0.3s ease;
+}
+
+form input:focus {
+  border-color: #000; /* أسود عند التركيز */
+  background: #fff;
+  box-shadow: 0 0 6px rgba(0,0,0,0.2);
+  outline: none;
+}
+
+form input.is-invalid {
+  border-color: #e63946;
+  background-color: #fff5f5;
+}
+
+form .error {
+  color: #e63946;
+  font-size: 12px;
+  margin-top: -8px;
+  margin-bottom: 10px;
+  font-weight: 500;
+}
+
+/* زرار */
+form button {
+  width: 100%;
+  padding: 12px;
+  background: #111; /* أسود */
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-size: 15px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+form button:hover {
+  background: #333; /* رمادي غامق */
+  transform: scale(1.02);
+}
+
+/* لينك التحويل (ريجستر / لوجين) */
+.register-link {
+  margin-top: 15px;
+  font-size: 14px;
+  text-align: center;
+  color: #555;
+}
+
+.register-link a {
+  color: #111; /* أسود */
+  font-weight: 600;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.register-link a:hover {
+  color: #777; /* رمادي */
+  text-decoration: underline;
+}
+
+/* موبايل */
+@media (max-width: 480px) {
+  form {
+    margin: 20px;
+    padding: 20px;
+  }
+}

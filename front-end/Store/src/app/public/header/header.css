@@ -1,0 +1,379 @@
+/* ====== الهيدر ====== */
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #fff;
+  padding: 0 40px;
+  height: 70px;
+  border-bottom: 1px solid #e5e5e5;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* ====== اللوجو ====== */
+.logo a {
+  font-size: 22px;
+  font-weight: 700;
+  text-align: center;
+  flex: 1;
+  color: #111;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  text-decoration: none;
+  display: inline-block;
+}
+
+.logo a:hover {
+  color: #333;
+}
+
+/* ====== المينيو ====== */
+.menu ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  gap: 15px;
+}
+
+.menu-item {
+  position: relative;
+}
+
+.menu > ul > .menu-item > a {
+  display: block;
+  padding: 10px 18px;
+  color: #fff;
+  background: #222;
+  text-decoration: none;
+  border-radius: 6px;
+  font-size: 15px;
+  transition: background 0.3s, transform 0.2s;
+}
+
+.menu > ul > .menu-item > a:hover {
+  background: #000;
+  transform: translateY(-2px);
+}
+
+/* ====== الميجا منيو ====== */
+.mega-dropdown {
+  display: none;
+  position: absolute;
+  top: 110%;
+  left: 0;
+  background: #fff;
+  color: #333;
+  width: 650px;
+  padding: 25px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.12);
+  border-radius: 8px;
+  z-index: 1000;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.menu-item:hover .mega-dropdown {
+  display: grid;
+}
+
+.mega-column h4 {
+  margin-bottom: 12px;
+  font-size: 16px;
+  font-weight: 600;
+  color: #000;
+}
+
+.mega-column ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.mega-column a {
+  color: #555;
+  font-size: 14px;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.mega-column a:hover {
+  color: #000;
+}
+
+/* ====== الأيقونات ====== */
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.icon {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  color: #444;
+  cursor: pointer;
+  text-decoration: none;
+  transition: color 0.3s, background 0.3s, transform 0.2s;
+}
+
+.icon:hover {
+  color: #000;
+  background: #f5f5f5;
+  transform: scale(1.05);
+}
+
+/* البادچ بتاع الكارت */
+.cart-icon .badge {
+  position: absolute;
+  top: -5px;
+  right: -6px;
+  background: #000;
+  color: #fff;
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 1;
+  padding: 1px 4px;
+  border-radius: 50%;
+  min-width: 15px;
+  min-height: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ====== السيرش ====== */
+.search-container {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.search-container input {
+  width: 0;
+  opacity: 0;
+  padding: 6px 12px;
+  border: 1px solid #ccc;
+  border-radius: 20px;
+  transition: all 0.3s ease;
+  font-size: 14px;
+}
+
+.search-container.active input {
+  width: 200px;
+  opacity: 1;
+  margin-left: 8px;
+}
+
+.search-container .icon {
+  width: 42px;
+  height: 42px;
+  font-size: 20px;
+}
+
+.search-dropdown {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 320px;
+  background: #fff;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+  margin-top: 6px;
+  z-index: 1000;
+}
+
+.search-dropdown ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+.search-dropdown li {
+  border-bottom: 1px solid #f1f1f1;
+}
+
+.search-dropdown li:last-child {
+  border-bottom: none;
+}
+
+.search-dropdown a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px;
+  text-decoration: none;
+  color: #333;
+  font-size: 14px;
+  transition: background 0.2s;
+}
+
+.search-dropdown a:hover {
+  background: #f9f9f9;
+}
+
+.search-dropdown img {
+  width: 40px;
+  height: 40px;
+  object-fit: cover;
+  border-radius: 4px;
+}
+
+.search-dropdown .info h4 {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.search-dropdown .info p {
+  margin: 0;
+  font-size: 12px;
+  color: #777;
+}
+
+.search-dropdown b {
+  font-weight: 700;
+  color: #000;
+}
+
+.search-dropdown .view-all a {
+  text-align: center;
+  display: block;
+  font-weight: 600;
+  color: #000;
+}
+
+/* ====== البروفايل ====== */
+.profile-menu {
+  position: relative;
+  cursor: pointer;
+  display: inline-block;
+}
+
+.profile-dropdown {
+  display: none;
+  position: absolute;
+  right: 0;
+  top: 120%;
+  background: #fff;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  list-style: none;
+  padding: 8px 0;
+  margin: 0;
+  min-width: 180px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+  z-index: 999;
+}
+
+.profile-menu:hover .profile-dropdown {
+  display: block;
+}
+
+.profile-dropdown li a {
+  display: block;
+  padding: 10px 15px;
+  font-size: 14px;
+  color: #444;
+  text-decoration: none;
+  transition: background 0.3s, color 0.3s;
+}
+
+.profile-dropdown li a:hover {
+  background: #f5f5f5;
+  color: #000;
+}
+
+/* ====== الكارت كونفيرم مودال ====== */
+.cart-confirm-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2000;
+}
+
+.cart-confirm-modal {
+  background: #fff;
+  padding: 25px;
+  border-radius: 10px;
+  width: 400px;
+  text-align: center;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+}
+
+.cart-confirm-modal h3 {
+  margin-top: 0;
+  margin-bottom: 15px;
+  font-size: 18px;
+  font-weight: 700;
+  color: #111;
+}
+
+.cart-confirm-modal p {
+  font-size: 14px;
+  color: #444;
+  margin-bottom: 20px;
+  line-height: 1.4;
+}
+
+.cart-confirm-modal .buttons {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.cart-confirm-modal button {
+  flex: 1;
+  padding: 8px 12px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+  transition: background 0.2s;
+}
+
+.cart-confirm-modal button.cancel {
+  background: #e74c3c;
+  color: #fff;
+}
+
+.cart-confirm-modal button.cancel:hover {
+  background: #c0392b;
+}
+
+.cart-confirm-modal button.replace {
+  background: #27ae60;
+  color: #fff;
+}
+
+.cart-confirm-modal button.replace:hover {
+  background: #1e8449;
+}
+
+/* .cart-confirm-modal button.cancel {
+  background: #bdc3c7;
+  color: #fff;
+}
+
+.cart-confirm-modal button.cancel:hover {
+  background: #95a5a6;
+} */

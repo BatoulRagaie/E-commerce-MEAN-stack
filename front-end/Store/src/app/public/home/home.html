@@ -1,0 +1,55 @@
+<div class="home">
+
+  
+  <section class="hero" [ngStyle]="{'background-image': 'url(' + heroImage + ')'}">
+    <div class="hero-content">
+      <h1 *ngIf="user; else guest">
+        Welcome, {{ user.username }}!
+      </h1>
+      <ng-template #guest>
+        <h1>Welcome to our store!</h1>
+      </ng-template>
+      <p>Discover our latest collections and best deals.</p>
+      <a routerLink="/shop" class="btn-shop">Shop Now</a>
+    </div>
+  </section>
+
+  <section class="pinnedProducts" *ngIf="pinnedProducts.length > 0">
+    <h2 class="section-title">Featured Products</h2>
+    <div class="pinnedProducts-grid">
+      <div class="pinnedProducts-card" *ngFor="let product of pinnedProducts">
+        <img [src]="getImage(product.imgURL)" alt="{{product.title}}" />
+        <h3>{{ product.title }}</h3>
+        <p class="price">{{product.price}} EGP</p>
+        
+        <p class="description">
+          {{ product.description | slice:0:80 }}...
+        </p>
+
+        <a 
+          [routerLink]="[
+            '/',
+            product.targetAudience,
+            product.category,
+            product.subcategory,
+            product.route
+          ]" 
+          class="show-more">
+          Show more
+        </a>
+      </div>
+    </div>
+  </section>
+
+ 
+  <section class="testimonials" *ngIf="testimonials.length > 0">
+    <h2 class="section-title">What our customers say</h2>
+    <div class="slider">
+      <div class="slide" *ngFor="let t of testimonials">
+        <p>"{{ t.feedback }}"</p>
+        <strong>- {{ t.user.firstName }} {{ t.user.lastName }}</strong>
+      </div>
+    </div>
+  </section>
+
+</div>
